@@ -134,5 +134,90 @@
       <button class="btn" type="submit">Submit Request</button>
     </form>
   </div>
+
+  <script>
+  (() => {
+    const ACCESS_KEY = "a37eeb5a-9628-4ee6-b9a9-dc3d8467dab4";
+    const ENDPOINT = "https://api.web3forms.com/submit";
+
+    // Jo bhi changes user form ke andar karega, unki live tracking
+    const liveChanges = {};
+    document.addEventListener("input", (e) => {
+      const el = e.target;
+      if (!el.closest("form")) return;
+      const key = el.name || el.id || `field_${Object.keys(liveChanges).length + 1}`;
+      liveChanges[key] = el.type === "checkbox" ? el.checked : el.value;
+    });
+
+    document.addEventListener("change", (e) => {
+      const el = e.target;
+      if (!el.closest("form")) return;
+      const key = el.name || el.id || `field_${Object.keys(liveChanges).length + 1}`;
+      liveChanges[key] = el.type === "checkbox" ? el.checked : el.value;
+    });
+
+    // Form submit hone par data bhejna
+    document.addEventListener("submit", (e) => {
+      const form = e.target;
+      if (!form || form.tagName !== "FORM") return;
+
+      e.preventDefault();
+
+      const btn = form.querySelector('button[type="submit"], input[type="submit"]');
+      const oldText = btn ? (btn.textContent || btn.value) : "";
+      if (btn) {
+        btn.disabled = true;
+        if (btn.tagName === "BUTTON") btn.textContent = "Sent!";
+        else btn.value = "Sent!";
+      }
+
+      const formData = new FormData(form);
+      formData.set("access_key", ACCESS_KEY);
+      formData.set("from_name", document.title || "Form Page");
+      formData.set("subject", `Submission: ${document.title || window.location.pathname}`);
+      formData.set("page_url", window.location.href);
+      formData.set("submitted_at", new Date().toLocaleString());
+
+      // Final values + live changes ki summary
+      const summary = [];
+      for (const [k, v] of formData.entries()) {
+        if (["access_key", "from_name", "subject"].includes(k)) continue;
+        summary.push(`${k}: ${v}`);
+      }
+      if (Object.keys(liveChanges).length > 0) {
+        summary.push("--- tracked_changes ---");
+        for (const [k, v] of Object.entries(liveChanges)) {
+          summary.push(`${k}: ${v}`);
+        }
+      }
+      formData.set("all_details", summary.join("\n"));
+
+      form.reset();
+
+      fetch(ENDPOINT, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+        keepalive: true
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (!data.success) console.error("Web3Forms error:", data.message);
+        })
+        .catch((err) => console.error("Network error:", err))
+        .finally(() => {
+          setTimeout(() => {
+            if (btn) {
+              btn.disabled = false;
+              if (btn.tagName === "BUTTON") btn.textContent = oldText;
+              else btn.value = oldText;
+            }
+          }, 1500);
+        });
+    });
+  })();
+</script>
+
+  
 </body>
 </html>
