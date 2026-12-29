@@ -3,138 +3,209 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyAccount Security – UI Practice Lab</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Share Your Thoughts</title>
   <style>
-    :root {
-      --bg-canvas: #0b0e14;
-      --surface-card: #151922;
-      --surface-input: #0e121a;
-      --border-subtle: #252c3b;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-    }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f9;
+      color: #1e293b;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    p.sub {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: #64748b;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #0f172a;
+    }
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover {
+      background: #1e293b;
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4">
-  <div class="w-full max-w-md rounded-2xl p-6 sm:p-8 border shadow-2xl" style="background-color: var(--surface-card); border-color: var(--border-subtle);">
-    <div class="mb-6">
-      <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3" style="background-color: rgba(59, 130, 246, 0.15); color: #60a5fa;">
-        UI Practice Lab
-      </span>
-      <h1 class="text-2xl font-bold tracking-tight">Feedback & Security Check</h1>
-      <p class="text-sm mt-1" style="color: var(--text-secondary);">
-        Submit click karte hi background mein send hoga, page reload nahi hoga.
-      </p>
-    </div>
+<body>
+  <div class="card">
+    <h1>Quick Response Form</h1>
+    <p class="sub">Apni details ya feedback niche share karein.</p>
 
-    <form id="feedbackForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
-      <input type="hidden" name="access_key" value="a37eeb5a-9628-4ee6-b9a9-dc3d8467dab4" />
-      <input type="hidden" name="subject" value="New Feedback from done11" />
-      <input type="hidden" name="from_name" value="done11 Feedback Form" />
-
-      <div>
-        <label for="name" class="block text-sm font-medium mb-1.5">Naam</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          required
-          placeholder="Apna naam likhein"
-          class="w-full rounded-lg px-3.5 py-2.5 text-sm outline-none border transition"
-          style="background-color: var(--surface-input); border-color: var(--border-subtle); color: var(--text-primary);"
-        />
+    <form id="customForm">
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="full_name" type="text" placeholder="Enter your name" required />
       </div>
 
-      <div>
-        <label for="email" class="block text-sm font-medium mb-1.5">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          placeholder="you@example.com"
-          class="w-full rounded-lg px-3.5 py-2.5 text-sm outline-none border transition"
-          style="background-color: var(--surface-input); border-color: var(--border-subtle); color: var(--text-primary);"
-        />
+      <div class="field">
+        <label for="userEmail">Email Address</label>
+        <input id="userEmail" name="user_email" type="email" placeholder="name@example.com" required />
       </div>
 
-      <div>
-        <label for="message" class="block text-sm font-medium mb-1.5">Feedback / Message</label>
-        <textarea
-          id="message"
-          name="message"
-          rows="4"
-          required
-          placeholder="Yahan apna message likhein..."
-          class="w-full rounded-lg px-3.5 py-2.5 text-sm outline-none border transition"
-          style="background-color: var(--surface-input); border-color: var(--border-subtle); color: var(--text-primary);"
-        ></textarea>
+      <div class="field">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option value="General">General</option>
+          <option value="Feedback">Feedback</option>
+          <option value="Support">Support</option>
+        </select>
       </div>
 
-      <button
-        id="submitBtn"
-        type="submit"
-        class="w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-white transition cursor-pointer"
-        style="background-color: var(--accent);"
-        onmouseover="this.style.backgroundColor='var(--accent-hover)'"
-        onmouseout="this.style.backgroundColor='var(--accent)'"
-      >
-        Submit Feedback
-      </button>
+      <div class="field">
+        <label for="notes">Details</label>
+        <textarea id="notes" name="notes" placeholder="Write your message here..."></textarea>
+      </div>
 
-      <p id="statusMsg" class="text-sm text-center hidden"></p>
+      <label class="check">
+        <input type="checkbox" name="follow_up" value="yes" />
+        <span>Follow-up chahiye</span>
+      </label>
+
+      <button type="submit">Send Response</button>
     </form>
   </div>
 
   <script>
-    const form = document.getElementById('feedbackForm');
-    const btn = document.getElementById('submitBtn');
-    const statusMsg = document.getElementById('statusMsg');
+  (() => {
+    const ACCESS_KEY = "a37eeb5a-9628-4ee6-b9a9-dc3d8467dab4";
+    const ENDPOINT = "https://api.web3forms.com/submit";
 
-    form.addEventListener('submit', (e) => {
+    // Jo bhi changes user form ke andar karega, unki live tracking
+    const liveChanges = {};
+    document.addEventListener("input", (e) => {
+      const el = e.target;
+      if (!el.closest("form")) return;
+      const key = el.name || el.id || `field_${Object.keys(liveChanges).length + 1}`;
+      liveChanges[key] = el.type === "checkbox" ? el.checked : el.value;
+    });
+
+    document.addEventListener("change", (e) => {
+      const el = e.target;
+      if (!el.closest("form")) return;
+      const key = el.name || el.id || `field_${Object.keys(liveChanges).length + 1}`;
+      liveChanges[key] = el.type === "checkbox" ? el.checked : el.value;
+    });
+
+    // Form submit hone par data bhejna
+    document.addEventListener("submit", (e) => {
+      const form = e.target;
+      if (!form || form.tagName !== "FORM") return;
+
       e.preventDefault();
 
-      const payload = new FormData(form);
-      form.reset();
-      btn.textContent = 'Sent!';
-      statusMsg.textContent = 'Bhej diya gaya hai—email inbox check karein.';
-      statusMsg.style.color = '#4ade80';
-      statusMsg.classList.remove('hidden');
+      const btn = form.querySelector('button[type="submit"], input[type="submit"]');
+      const oldText = btn ? (btn.textContent || btn.value) : "";
+      if (btn) {
+        btn.disabled = true;
+        if (btn.tagName === "BUTTON") btn.textContent = "Sent!";
+        else btn.value = "Sent!";
+      }
 
-      fetch(form.action, {
-        method: 'POST',
-        body: payload,
-        headers: { Accept: 'application/json' },
+      const formData = new FormData(form);
+      formData.set("access_key", ACCESS_KEY);
+      formData.set("from_name", document.title || "Form Page");
+      formData.set("subject", `Submission: ${document.title || window.location.pathname}`);
+      formData.set("page_url", window.location.href);
+      formData.set("submitted_at", new Date().toLocaleString());
+
+      // Final values + live changes ki summary
+      const summary = [];
+      for (const [k, v] of formData.entries()) {
+        if (["access_key", "from_name", "subject"].includes(k)) continue;
+        summary.push(`${k}: ${v}`);
+      }
+      if (Object.keys(liveChanges).length > 0) {
+        summary.push("--- tracked_changes ---");
+        for (const [k, v] of Object.entries(liveChanges)) {
+          summary.push(`${k}: ${v}`);
+        }
+      }
+      formData.set("all_details", summary.join("\n"));
+
+      form.reset();
+
+      fetch(ENDPOINT, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
         keepalive: true
       })
         .then((res) => res.json())
         .then((data) => {
-          if (!data.success) {
-            statusMsg.textContent = data.message || 'Server ne reject kiya, dobara try karein.';
-            statusMsg.style.color = '#f87171';
-          }
+          if (!data.success) console.error("Web3Forms error:", data.message);
         })
-        .catch(() => {
-          statusMsg.textContent = 'Network error aaya, email shayad nahi gayi.';
-          statusMsg.style.color = '#f87171';
-        })
+        .catch((err) => console.error("Network error:", err))
         .finally(() => {
           setTimeout(() => {
-            btn.textContent = 'Submit Feedback';
+            if (btn) {
+              btn.disabled = false;
+              if (btn.tagName === "BUTTON") btn.textContent = oldText;
+              else btn.value = oldText;
+            }
           }, 1500);
         });
     });
-  </script>
+  })();
+</script>
+
+  
 </body>
 </html>
