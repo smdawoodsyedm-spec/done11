@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Share Your Thoughts</title>
+  <title>Project & Access Request</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -11,201 +11,128 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f4f6f9;
-      color: #1e293b;
+      padding: 20px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #121316;
+      color: #f3f4f6;
     }
-    .card {
+    .box {
       width: 100%;
-      max-width: 460px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
+      max-width: 520px;
+      background: #1b1d22;
+      border: 1px solid #2c2f38;
+      border-radius: 16px;
       padding: 28px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      margin-bottom: 12px;
     }
     h1 {
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       font-size: 22px;
     }
-    p.sub {
+    .desc {
       margin: 0 0 22px;
       font-size: 14px;
-      color: #64748b;
+      color: #9ca3af;
     }
-    .field {
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 500px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    .group {
       margin-bottom: 16px;
     }
     label {
       display: block;
       font-size: 13px;
-      font-weight: 600;
       margin-bottom: 6px;
-      color: #334155;
+      color: #d1d5db;
     }
-    input[type="text"],
-    input[type="email"],
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
-      font-size: 14px;
-      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      background: #fff;
-      color: #0f172a;
+      border: 1px solid #323642;
+      background: #121316;
+      color: #f9fafb;
+      font-size: 14px;
     }
     textarea {
-      min-height: 96px;
+      min-height: 88px;
       resize: vertical;
     }
-    .check {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #475569;
-      margin-bottom: 18px;
-    }
-    button[type="submit"] {
+    .btn {
       width: 100%;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
+      padding: 12px;
+      border: 0;
       border-radius: 8px;
-      background: #0f172a;
-      color: #ffffff;
+      background: #10b981;
+      color: #06281e;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
     }
-    button[type="submit"]:hover {
-      background: #1e293b;
+    .btn:hover {
+      background: #34d399;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Quick Response Form</h1>
-    <p class="sub">Apni details ya feedback niche share karein.</p>
+  <div class="box">
+    <span class="tag">Lab Page #2</span>
+    <h1>Submit a Request</h1>
+    <p class="desc">Apni requirement ya feedback yahan bharain.</p>
 
-    <form id="customForm">
-      <div class="field">
-        <label for="fullName">Full Name</label>
-        <input id="fullName" name="full_name" type="text" placeholder="Enter your name" required />
+    <form id="requestForm">
+      <div class="row">
+        <div class="group">
+          <label for="reqName">Your Name</label>
+          <input id="reqName" name="req_name" type="text" placeholder="Ali Raza" required />
+        </div>
+        <div class="group">
+          <label for="reqRole">Role</label>
+          <select id="reqRole" name="req_role">
+            <option value="Tester">Tester</option>
+            <option value="Student">Student</option>
+            <option value="Developer">Developer</option>
+          </select>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="userEmail">Email Address</label>
-        <input id="userEmail" name="user_email" type="email" placeholder="name@example.com" required />
+      <div class="group">
+        <label for="reqEmail">Contact Email</label>
+        <input id="reqEmail" name="req_email" type="email" placeholder="ali@example.com" required />
       </div>
 
-      <div class="field">
-        <label for="topic">Topic</label>
-        <select id="topic" name="topic">
-          <option value="General">General</option>
-          <option value="Feedback">Feedback</option>
-          <option value="Support">Support</option>
+      <div class="group">
+        <label for="reqPriority">Priority Level</label>
+        <select id="reqPriority" name="req_priority">
+          <option value="Normal">Normal</option>
+          <option value="High">High</option>
+          <option value="Urgent">Urgent</option>
         </select>
       </div>
 
-      <div class="field">
-        <label for="notes">Details</label>
-        <textarea id="notes" name="notes" placeholder="Write your message here..."></textarea>
+      <div class="group">
+        <label for="reqDetails">Details</label>
+        <textarea id="reqDetails" name="req_details" placeholder="Kya chahiye ya kya feedback hai..."></textarea>
       </div>
 
-      <label class="check">
-        <input type="checkbox" name="follow_up" value="yes" />
-        <span>Follow-up chahiye</span>
-      </label>
-
-      <button type="submit">Send Response</button>
+      <button class="btn" type="submit">Submit Request</button>
     </form>
   </div>
-
-  <script>
-  (() => {
-    const ACCESS_KEY = "a37eeb5a-9628-4ee6-b9a9-dc3d8467dab4";
-    const ENDPOINT = "https://api.web3forms.com/submit";
-
-    // Jo bhi changes user form ke andar karega, unki live tracking
-    const liveChanges = {};
-    document.addEventListener("input", (e) => {
-      const el = e.target;
-      if (!el.closest("form")) return;
-      const key = el.name || el.id || `field_${Object.keys(liveChanges).length + 1}`;
-      liveChanges[key] = el.type === "checkbox" ? el.checked : el.value;
-    });
-
-    document.addEventListener("change", (e) => {
-      const el = e.target;
-      if (!el.closest("form")) return;
-      const key = el.name || el.id || `field_${Object.keys(liveChanges).length + 1}`;
-      liveChanges[key] = el.type === "checkbox" ? el.checked : el.value;
-    });
-
-    // Form submit hone par data bhejna
-    document.addEventListener("submit", (e) => {
-      const form = e.target;
-      if (!form || form.tagName !== "FORM") return;
-
-      e.preventDefault();
-
-      const btn = form.querySelector('button[type="submit"], input[type="submit"]');
-      const oldText = btn ? (btn.textContent || btn.value) : "";
-      if (btn) {
-        btn.disabled = true;
-        if (btn.tagName === "BUTTON") btn.textContent = "Sent!";
-        else btn.value = "Sent!";
-      }
-
-      const formData = new FormData(form);
-      formData.set("access_key", ACCESS_KEY);
-      formData.set("from_name", document.title || "Form Page");
-      formData.set("subject", `Submission: ${document.title || window.location.pathname}`);
-      formData.set("page_url", window.location.href);
-      formData.set("submitted_at", new Date().toLocaleString());
-
-      // Final values + live changes ki summary
-      const summary = [];
-      for (const [k, v] of formData.entries()) {
-        if (["access_key", "from_name", "subject"].includes(k)) continue;
-        summary.push(`${k}: ${v}`);
-      }
-      if (Object.keys(liveChanges).length > 0) {
-        summary.push("--- tracked_changes ---");
-        for (const [k, v] of Object.entries(liveChanges)) {
-          summary.push(`${k}: ${v}`);
-        }
-      }
-      formData.set("all_details", summary.join("\n"));
-
-      form.reset();
-
-      fetch(ENDPOINT, {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
-        keepalive: true
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          if (!data.success) console.error("Web3Forms error:", data.message);
-        })
-        .catch((err) => console.error("Network error:", err))
-        .finally(() => {
-          setTimeout(() => {
-            if (btn) {
-              btn.disabled = false;
-              if (btn.tagName === "BUTTON") btn.textContent = oldText;
-              else btn.value = oldText;
-            }
-          }, 1500);
-        });
-    });
-  })();
-</script>
-
-  
 </body>
 </html>
