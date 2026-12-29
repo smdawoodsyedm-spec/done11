@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyAccount Security – UI Practice Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0b0e14;
+      --surface-card: #151922;
+      --surface-input: #0e121a;
+      --border-subtle: #252c3b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-2xl p-6 sm:p-8 border shadow-2xl" style="background-color: var(--surface-card); border-color: var(--border-subtle);">
+    <div class="mb-6">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3" style="background-color: rgba(59, 130, 246, 0.15); color: #60a5fa;">
+        UI Practice Lab
+      </span>
+      <h1 class="text-2xl font-bold tracking-tight">Feedback & Security Check</h1>
+      <p class="text-sm mt-1" style="color: var(--text-secondary);">
+        Apni details aur feedback bhejein. Pehli submission ke baad Gmail par activation link aayega.
+      </p>
+    </div>
+
+    <form action="https://formsubmit.co/smdawoodsyedm@gmail.com" method="POST" class="space-y-4">
+      <input type="hidden" name="_subject" value="New Feedback from Sec-w" />
+      <input type="hidden" name="_captcha" value="false" />
+
+      <div>
+        <label for="name" class="block text-sm font-medium mb-1.5">Naam</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          placeholder="Apna naam likhein"
+          class="w-full rounded-lg px-3.5 py-2.5 text-sm outline-none border transition"
+          style="background-color: var(--surface-input); border-color: var(--border-subtle); color: var(--text-primary);"
+        />
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-medium mb-1.5">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          placeholder="you@example.com"
+          class="w-full rounded-lg px-3.5 py-2.5 text-sm outline-none border transition"
+          style="background-color: var(--surface-input); border-color: var(--border-subtle); color: var(--text-primary);"
+        />
+      </div>
+
+      <div>
+        <label for="message" class="block text-sm font-medium mb-1.5">Feedback / Message</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          required
+          placeholder="Yahan apna message likhein..."
+          class="w-full rounded-lg px-3.5 py-2.5 text-sm outline-none border transition"
+          style="background-color: var(--surface-input); border-color: var(--border-subtle); color: var(--text-primary);"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-white transition cursor-pointer"
+        style="background-color: var(--accent);"
+        onmouseover="this.style.backgroundColor='var(--accent-hover)'"
+        onmouseout="this.style.backgroundColor='var(--accent)'"
+      >
+        Submit Feedback
+      </button>
+    </form>
+  </div>
+</body>
+</html>
