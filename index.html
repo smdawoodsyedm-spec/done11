@@ -34,7 +34,7 @@
       </span>
       <h1 class="text-2xl font-bold tracking-tight">Feedback & Security Check</h1>
       <p class="text-sm mt-1" style="color: var(--text-secondary);">
-        Apni details aur feedback bhejein. Submission foran email par receive hogi.
+        Submit click karte hi background mein send hoga, page reload nahi hoga.
       </p>
     </div>
 
@@ -102,36 +102,38 @@
     const btn = document.getElementById('submitBtn');
     const statusMsg = document.getElementById('statusMsg');
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-      statusMsg.classList.add('hidden');
 
-      try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' }
-        });
-        const data = await res.json();
+      const payload = new FormData(form);
+      form.reset();
+      btn.textContent = 'Sent!';
+      statusMsg.textContent = 'Bhej diya gaya hai—email inbox check karein.';
+      statusMsg.style.color = '#4ade80';
+      statusMsg.classList.remove('hidden');
 
-        if (data.success) {
-          form.reset();
-          statusMsg.textContent = 'Submit ho gaya! Email bhej di gayi hai.';
-          statusMsg.style.color = '#4ade80';
-        } else {
-          statusMsg.textContent = data.message || 'Submit karne mein masla aaya.';
+      fetch(form.action, {
+        method: 'POST',
+        body: payload,
+        headers: { Accept: 'application/json' },
+        keepalive: true
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (!data.success) {
+            statusMsg.textContent = data.message || 'Server ne reject kiya, dobara try karein.';
+            statusMsg.style.color = '#f87171';
+          }
+        })
+        .catch(() => {
+          statusMsg.textContent = 'Network error aaya, email shayad nahi gayi.';
           statusMsg.style.color = '#f87171';
-        }
-      } catch {
-        statusMsg.textContent = 'Network masla aaya, dobara try karein.';
-        statusMsg.style.color = '#f87171';
-      } finally {
-        statusMsg.classList.remove('hidden');
-        btn.disabled = false;
-        btn.textContent = 'Submit Feedback';
-      }
+        })
+        .finally(() => {
+          setTimeout(() => {
+            btn.textContent = 'Submit Feedback';
+          }, 1500);
+        });
     });
   </script>
 </body>
