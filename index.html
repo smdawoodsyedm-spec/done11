@@ -3,135 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project & Access Request</title>
+  <title>Detailed Session & UI Notes</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: #121316;
-      color: #f3f4f6;
+      padding: 32px 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #efe9de;
+      color: #2b2118;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
-    .box {
+    .sheet {
       width: 100%;
-      max-width: 520px;
-      background: #1b1d22;
-      border: 1px solid #2c2f38;
-      border-radius: 16px;
-      padding: 28px;
+      max-width: 640px;
+      background: #fffdf9;
+      border: 2px solid #d6cbb8;
+      border-radius: 6px;
+      padding: 32px;
+      box-shadow: 8px 8px 0px #d6cbb8;
     }
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      margin-bottom: 12px;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed #c7b9a1;
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #7c6a53;
     }
     h1 {
       margin: 0 0 8px;
-      font-size: 22px;
+      font-size: 26px;
+      font-weight: normal;
+      color: #1c140d;
     }
-    .desc {
-      margin: 0 0 22px;
+    .intro {
+      margin: 0 0 24px;
+      font-family: Arial, sans-serif;
       font-size: 14px;
-      color: #9ca3af;
+      line-height: 1.5;
+      color: #5c4e3c;
     }
-    .row {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px;
     }
-    @media (max-width: 500px) {
-      .row { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
-    .group {
-      margin-bottom: 16px;
+    .box {
+      margin-bottom: 18px;
     }
     label {
       display: block;
-      font-size: 13px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       margin-bottom: 6px;
-      color: #d1d5db;
+      color: #4a3b2c;
     }
-    input, select, textarea {
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    select,
+    textarea {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #323642;
-      background: #121316;
-      color: #f9fafb;
+      font-family: Arial, sans-serif;
       font-size: 14px;
+      background: #faf6ef;
+      border: 1px solid #c9bc9f;
+      border-radius: 4px;
+      color: #1f1811;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #9a3412;
+      background: #ffffff;
     }
     textarea {
-      min-height: 88px;
+      min-height: 80px;
       resize: vertical;
     }
-    .btn {
-      width: 100%;
-      padding: 12px;
-      border: 0;
-      border-radius: 8px;
-      background: #10b981;
-      color: #06281e;
-      font-weight: 700;
+    .submit-btn {
+      margin-top: 8px;
+      padding: 12px 24px;
+      font-family: Arial, sans-serif;
       font-size: 14px;
+      font-weight: bold;
+      color: #fffdf9;
+      background: #9a3412;
+      border: none;
+      border-radius: 4px;
       cursor: pointer;
     }
-    .btn:hover {
-      background: #34d399;
+    .submit-btn:hover {
+      background: #7c2d12;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <span class="tag">Lab Page #2</span>
-    <h1>Submit a Request</h1>
-    <p class="desc">Apni requirement ya feedback yahan bharain.</p>
+  <div class="sheet">
+    <div class="top-bar">
+      <span>FORM #03 — PAPER EDITION</span>
+      <span>CUSTOM FIELDS</span>
+    </div>
 
-    <form id="requestForm">
-      <div class="row">
-        <div class="group">
-          <label for="reqName">Your Name</label>
-          <input id="reqName" name="req_name" type="text" placeholder="Ali Raza" required />
+    <h1>Experience & Change Log</h1>
+    <p class="intro">
+      Har box mein apni marzi ki cheez likhein ya badlein—jab aap apna universal script jor kar submit karenge to sab fields aur changes mail mein aa jayenge.
+    </p>
+
+    <form id="paperForm">
+      <div class="grid-2">
+        <div class="box">
+          <label for="fName">Your Name</label>
+          <input id="fName" name="your_name" type="text" placeholder="e.g. Dawood" />
         </div>
-        <div class="group">
-          <label for="reqRole">Role</label>
-          <select id="reqRole" name="req_role">
-            <option value="Tester">Tester</option>
-            <option value="Student">Student</option>
-            <option value="Developer">Developer</option>
+
+        <div class="box">
+          <label for="fEmail">Email</label>
+          <input id="fEmail" name="email" type="email" placeholder="e.g. user@mail.com" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <label for="fTitle">Short Title</label>
+          <input id="fTitle" name="short_title" type="text" placeholder="Kya test kar rahe hain?" />
+        </div>
+
+        <div class="box">
+          <label for="fCategory">Category</label>
+          <select id="fCategory" name="category">
+            <option value="Design Check">Design Check</option>
+            <option value="Speed Test">Speed Test</option>
+            <option value="Feedback Note">Feedback Note</option>
+            <option value="Other">Other</option>
           </select>
         </div>
       </div>
 
-      <div class="group">
-        <label for="reqEmail">Contact Email</label>
-        <input id="reqEmail" name="req_email" type="email" placeholder="ali@example.com" required />
+      <div class="box">
+        <label for="fLink">Reference Link (Optional)</label>
+        <input id="fLink" name="reference_link" type="url" placeholder="https://..." />
       </div>
 
-      <div class="group">
-        <label for="reqPriority">Priority Level</label>
-        <select id="reqPriority" name="req_priority">
-          <option value="Normal">Normal</option>
-          <option value="High">High</option>
-          <option value="Urgent">Urgent</option>
-        </select>
+      <div class="box">
+        <label for="fLiked">Kya Acha Laga?</label>
+        <input id="fLiked" name="what_liked" type="text" placeholder="Yahan likhein..." />
       </div>
 
-      <div class="group">
-        <label for="reqDetails">Details</label>
-        <textarea id="reqDetails" name="req_details" placeholder="Kya chahiye ya kya feedback hai..."></textarea>
+      <div class="box">
+        <label for="fImprove">Kya Change Karna Hai?</label>
+        <textarea id="fImprove" name="what_to_change" placeholder="Jo bhi change ya suggestion ho yahan type karein..."></textarea>
       </div>
 
-      <button class="btn" type="submit">Submit Request</button>
+      <div class="box">
+        <label for="fExtra">Extra Notes</label>
+        <textarea id="fExtra" name="extra_notes" placeholder="Koi aur detail..."></textarea>
+      </div>
+
+      <button class="submit-btn" type="submit">Send Details</button>
     </form>
   </div>
 
